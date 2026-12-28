@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -11,14 +12,30 @@ RESULTS = ROOT / "results.xml"
 RECORDINGS = ROOT / "test-results"
 WEBSITE = ROOT / "website"
 VIDEOS = WEBSITE / "videos"
+SCREENSHOTS = WEBSITE / "screenshots"
+OUTPUT = ROOT / "output.txt"
 
 
 def run_tests():
     RESULTS.unlink(missing_ok=True)
     command = [sys.executable, "-m", "pytest", "--video=on", f"--junitxml={RESULTS}"]
-    subprocess.run(command, cwd=ROOT)
+    if shutil.which("xterm"):
+        run_next_to_code(command)
+    else:
+        subprocess.run(command, cwd=ROOT)
     if not RESULTS.exists():
         sys.exit("The tests did not run, so the site was not changed.")
+
+
+def run_next_to_code(command):
+    shutil.rmtree(SCREENSHOTS, ignore_errors=True)
+    SCREENSHOTS.mkdir(parents=True)
+    tests = " ".join(command) + f" -v -s --color=yes 2>&1 | tee {OUTPUT}"
+    window = ["xterm", "-geometry", "68x38+0+0", "-b", "20", "-fa", "DejaVu Sans Mono", "-fs", "15"]
+    colors = ["-bg", "#1e1e1e", "-fg", "#e6e6e6"]
+    settings = {**os.environ, "SCREENSHOTS": str(SCREENSHOTS)}
+    subprocess.run(window + colors + ["-e", "bash", "-c", tests], cwd=ROOT, env=settings)
+    print(OUTPUT.read_text(encoding="utf-8"))
 
 
 def read_results():
@@ -39,6 +56,12 @@ def copy_video(name):
         if video.parent.name.endswith("-" + folder_end):
             shutil.copy(video, VIDEOS / f"{name}.webm")
             return f"videos/{name}.webm"
+    return ""
+
+
+def find_screenshot(name):
+    if (SCREENSHOTS / f"{name}.jpg").exists():
+        return f"screenshots/{name}.jpg"
     return ""
 
 
@@ -87,13 +110,15 @@ def main():
     for test in tests:
         test.update(results.get(test["name"], {"status": "not run", "seconds": 0}))
         test["video"] = copy_video(test["name"])
+        test["screenshot"] = find_screenshot(test["name"])
 
     write_site(tests)
     write_document(tests)
 
     passed = sum(test["status"] == "passed" for test in tests)
     videos = sum(test["video"] != "" for test in tests)
-    print(f"Passed: {passed} of {len(tests)}. Videos: {videos}.")
+    screenshots = sum(test["screenshot"] != "" for test in tests)
+    print(f"Passed: {passed} of {len(tests)}. Videos: {videos}. Screenshots: {screenshots}.")
     print(f"Open the site: {WEBSITE / 'index.html'}")
 
 
