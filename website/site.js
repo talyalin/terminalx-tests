@@ -60,6 +60,19 @@ function showTest(test) {
   const expected = add(columns, "div");
   add(expected, "h3", "Expected result");
   add(expected, "div", test.expected);
+
+  if (test.screenshot) showScreenshot(text, test);
+}
+
+function showScreenshot(parent, test) {
+  add(parent, "h3", "The code next to the test", "shot-title");
+  const link = add(parent, "a", "", "shot");
+  link.href = test.screenshot;
+  link.target = "_blank";
+  const image = add(link, "img");
+  image.src = test.screenshot;
+  image.alt = `The code of ${test.name} and its result, next to the store in the browser`;
+  add(parent, "p", "Taken at the end of the test. Click the picture to see it in full size.", "note");
 }
 
 function showList() {
@@ -99,6 +112,10 @@ function showDocument() {
     if (test.video) {
       const link = add(add(article, "p"), "a", "Watch the recording");
       link.href = `index.html#${test.name}`;
+    }
+    if (test.screenshot) {
+      const link = add(add(article, "p"), "a", "See the code next to the test");
+      link.href = test.screenshot;
     }
   });
 }
