@@ -17,7 +17,7 @@ class MainPage(BasePage):
         return self.is_visible(self.__LOGO)
 
     def open_department(self, path):
-        self.click(f"nav [href='{path}']")
+        self.click(f"nav li [href='{path}']")
         self.wait_for_url(path)
 
     def is_footer_link_visible(self, path):
