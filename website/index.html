@@ -8,33 +8,83 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="wrap">
-    <h1>Tal Yalin, QA engineer</h1>
-    <p>I wrote 25 automated tests for the TERMINAL X online store, in Python with Playwright, pytest and the Page Object Model.</p>
-    <p><a href="https://github.com/talyalin/terminalx-tests">Read the code on GitHub</a></p>
-  </header>
-  <nav class="tabs" aria-label="Sections">
+  <nav class="top" aria-label="Main menu">
     <div class="wrap">
-      <a href="#code" hidden>Code in PyCharm</a>
-      <a href="#examples">Tests running</a>
-      <a href="#document">Test suite</a>
+      <a class="name" href="#home">Tal Yalin <span>QA</span></a>
+      <a href="#project">My project</a>
+      <a href="#tools">Tools</a>
+      <a href="#about">About me</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
-  <main class="wrap">
-    <section id="tab-code" hidden>
-      <h2>My code running in PyCharm</h2>
-      <video id="code-video" controls muted playsinline preload="metadata" aria-label="The test code running in PyCharm"></video>
+  <header id="home">
+    <div class="wrap">
+      <p class="badge">QA engineer</p>
+      <h1>25 automated tests <span>for a live online store</span></h1>
+      <p class="lead">I test the <a href="https://www.terminalx.com/women">TERMINAL X</a> website with Python, Playwright and pytest. The tests search, sort, choose a product and fill the cart, the way a shopper does.</p>
+      <div class="buttons">
+        <a class="button main" href="https://github.com/talyalin/terminalx-tests">Read the code on GitHub</a>
+        <a class="button" href="#examples">Watch the tests</a>
+        <a class="button" href="#document">See the test suite</a>
+      </div>
+      <dl class="stats" id="stats"></dl>
+    </div>
+  </header>
+  <main>
+    <section id="project">
+      <div class="wrap">
+        <h2>My project</h2>
+        <nav class="tabs" aria-label="My project">
+          <a href="#code" hidden>Code in PyCharm</a>
+          <a href="#examples">Tests running</a>
+          <a href="#document">Test suite</a>
+        </nav>
+        <div id="tab-code" hidden>
+          <h3>My code running in PyCharm</h3>
+          <video id="code-video" controls muted playsinline preload="metadata" aria-label="The test code running in PyCharm"></video>
+        </div>
+        <div id="tab-examples" hidden>
+          <h3>Five tests running on the website</h3>
+          <p class="intro">Playwright controls the browser in these recordings: every click and every choice comes from the test.</p>
+          <div id="example-list"></div>
+        </div>
+        <div id="tab-document" hidden>
+          <h3>Test suite: TERMINAL X website</h3>
+          <p class="intro">Click an area to see its test cases.</p>
+          <dl class="facts" id="facts"></dl>
+          <button class="button print" onclick="window.print()">Print or save as PDF</button>
+          <div id="suite"></div>
+        </div>
+      </div>
     </section>
-    <section id="tab-examples" hidden>
-      <h2>Five tests running on the website</h2>
-      <p class="intro">Playwright controls the browser in these recordings: every click and every choice comes from the test.</p>
-      <div id="example-list"></div>
+    <section id="tools" class="light">
+      <div class="wrap">
+        <h2>Tools</h2>
+        <ul class="cards">
+          <li><strong>Python</strong>The language of the tests</li>
+          <li><strong>Playwright</strong>Controls the browser and records the videos</li>
+          <li><strong>pytest</strong>Runs the tests and reports the results</li>
+          <li><strong>Page Object Model</strong>One class for each page, separate from the tests</li>
+          <li><strong>GitHub Actions</strong>Runs all the tests and publishes this website</li>
+          <li><strong>PyCharm</strong>Where I write and run the code</li>
+        </ul>
+      </div>
     </section>
-    <section id="tab-document" hidden>
-      <h2>Test suite: TERMINAL X website</h2>
-      <dl class="facts" id="facts"></dl>
-      <button class="print" onclick="window.print()">Print or save as PDF</button>
-      <div id="suite"></div>
+    <section id="about">
+      <div class="wrap">
+        <h2>About me</h2>
+        <p class="lead">I'm Tal Yalin, a QA engineer. I built this project to practice test automation on a real website, where the products, prices and stock change all the time.</p>
+        <p class="lead">Each test opens a clean browser page, works as a guest and checks one clear result.</p>
+      </div>
+    </section>
+    <section id="contact" class="light">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <div class="buttons">
+          <a class="button main" href="mailto:talyalin94@gmail.com">Send me an email</a>
+          <a class="button" href="https://github.com/talyalin/terminalx-tests">GitHub</a>
+        </div>
+      </div>
     </section>
   </main>
   <footer><div class="wrap">This is an independent learning project. It is not connected to TERMINAL X. The tests never log in to an account and never place an order.</div></footer>
