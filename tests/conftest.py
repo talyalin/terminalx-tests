@@ -35,5 +35,6 @@ def screenshot(page, request):
         print(f"\033[2J\033[H{request.path.name}\n\n{code}")
     yield
     if SCREENSHOTS:
+        page.wait_for_timeout(1500)
         file = f"{SCREENSHOTS}/{request.function.__name__}.jpg"
         subprocess.run(["import", "-window", "root", "-quality", "85", file])
