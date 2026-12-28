@@ -24,7 +24,7 @@
       <p class="lead">I test the <a href="https://www.terminalx.com/women">TERMINAL X</a> website with Python, Playwright and pytest. The tests search, sort, choose a product and fill the cart, the way a shopper does.</p>
       <div class="buttons">
         <a class="button main" href="https://github.com/talyalin/terminalx-tests">Read the code on GitHub</a>
-        <a class="button" href="#examples">Watch the tests</a>
+        <a class="button" href="#examples">Watch a test</a>
         <a class="button" href="#document">See the test suite</a>
       </div>
       <dl class="stats" id="stats"></dl>
@@ -35,18 +35,27 @@
       <div class="wrap">
         <h2>My project</h2>
         <nav class="tabs" aria-label="My project">
-          <a href="#code" hidden>Code in PyCharm</a>
-          <a href="#examples">Tests running</a>
+          <a href="#examples">Test running</a>
           <a href="#document">Test suite</a>
         </nav>
-        <div id="tab-code" hidden>
-          <h3>My code running in PyCharm</h3>
-          <video id="code-video" controls muted playsinline preload="metadata" aria-label="The test code running in PyCharm"></video>
-        </div>
         <div id="tab-examples" hidden>
-          <h3>Five tests running on the website</h3>
-          <p class="intro">Playwright controls the browser in these recordings: every click and every choice comes from the test.</p>
-          <div id="example-list"></div>
+          <h3>Add a product to the cart</h3>
+          <p class="intro">Playwright controls the browser: every click and every choice comes from the test.</p>
+          <article class="example">
+            <div>
+              <h4>The test on the website</h4>
+              <p>Finds a product in the list, chooses a size and adds it to the cart. The cart must show the same name and price as the product page.</p>
+              <p class="result" id="example-result"></p>
+            </div>
+            <video src="videos/test_add_product.webm" controls muted loop playsinline preload="metadata" aria-label="Recording of the test: Add a product"></video>
+          </article>
+          <article class="example" id="code-example" hidden>
+            <div>
+              <h4>The code in PyCharm</h4>
+              <p>I run the four shopping cart tests from PyCharm. "Add a product" is the second one, and all four pass.</p>
+            </div>
+            <video id="code-video" controls muted loop playsinline preload="metadata" aria-label="The shopping cart tests running in PyCharm"></video>
+          </article>
         </div>
         <div id="tab-document" hidden>
           <h3>Test suite: TERMINAL X website</h3>
@@ -80,8 +89,9 @@
     <section id="contact" class="light">
       <div class="wrap">
         <h2>Contact</h2>
+        <p class="lead">My email: <a href="mailto:talyalin94@gmail.com">talyalin94@gmail.com</a></p>
         <div class="buttons">
-          <a class="button main" href="mailto:talyalin94@gmail.com">Send me an email</a>
+          <a class="button main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=talyalin94@gmail.com" target="_blank" rel="noopener">Send me an email</a>
           <a class="button" href="https://github.com/talyalin/terminalx-tests">GitHub</a>
         </div>
       </div>
