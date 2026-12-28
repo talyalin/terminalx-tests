@@ -3,25 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Automated tests of an online store, by Tal Yalin</title>
-  <meta name="description" content="Automated website tests with Python, Playwright and pytest, with a screen recording of each test.">
+  <title>Tal Yalin, QA engineer: Playwright tests in Python</title>
+  <meta name="description" content="QA portfolio of Tal Yalin: 25 automated tests of an online store, written in Python with Playwright and pytest.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="wrap">
-    <h1>Automated tests of an online store</h1>
-    <p>I tested the TERMINAL X website the way a customer uses it: finding a product, adding it to the cart and changing the order. Choose a test to watch its recording. Built with Python, Playwright and pytest by Tal Yalin.</p>
+    <p class="name">Tal Yalin, QA engineer</p>
+    <h1>Testing an online store with Playwright and Python</h1>
+    <p>25 automated tests that use the TERMINAL X website the way a customer does: search, sort, choose a product, fill the cart and open the login form. Written with pytest and the Page Object Model.</p>
     <p class="run" id="run"></p>
-    <nav>
-      <a href="document.html">Read the test document</a>
-      <a id="repository" hidden>See the code on GitHub</a>
-    </nav>
   </header>
-  <main class="wrap layout">
-    <div class="list" id="list"></div>
-    <section class="detail" id="detail" aria-live="polite"></section>
+  <nav class="tabs" aria-label="Sections">
+    <div class="wrap">
+      <a href="#samples">Sample tests</a>
+      <a href="#code" hidden>Code</a>
+      <a href="#recordings">Recordings</a>
+      <a href="#document">Test document</a>
+      <a id="repository" class="github" hidden>GitHub</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section id="tab-samples" hidden>
+      <h2>Five sample tests</h2>
+      <p class="intro">Each picture was taken at the end of the test: the code and its result on the left, the store on the right. Click a picture to see it in full size.</p>
+      <div id="samples-list"></div>
+    </section>
+    <section id="tab-code" hidden>
+      <h2>The tests running in PyCharm</h2>
+      <p class="intro">All 25 tests, started from the code in PyCharm. Playwright opens a real browser and moves through the store, and pytest reports each result.</p>
+      <video id="code-video" controls muted playsinline preload="metadata" aria-label="The tests running in PyCharm"></video>
+      <p><a id="code-link" hidden>Read the code on GitHub</a></p>
+    </section>
+    <section id="tab-recordings" hidden>
+      <h2>A recording of every test</h2>
+      <div class="layout">
+        <div class="list" id="list"></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="tab-document" class="document" hidden>
+      <h2>Test document</h2>
+      <p class="intro">The steps, the expected result and the actual result of every test. Each test starts with a new browser page and an empty cart, in Chromium, at a size of 1440 x 900.</p>
+      <p class="intro">Not tested: payment, a login with a real account, completing a registration, mobile, and other browsers.</p>
+      <button class="print" onclick="window.print()">Print or save as PDF</button>
+      <div id="document-list"></div>
+    </section>
   </main>
-  <footer><div class="wrap">This is an independent learning project. It is not connected to TERMINAL X. The tests never log in and never place an order.</div></footer>
+  <footer><div class="wrap">This is an independent learning project. It is not connected to TERMINAL X. The tests never log in to an account and never place an order.</div></footer>
   <script src="data.js"></script>
   <script src="site.js"></script>
 </body>
