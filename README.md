@@ -6,6 +6,8 @@ There are **25 tests**, covering the main path of a shopper: entering the site, 
 
 **Built with:** Python, Playwright (controls the browser) and pytest (runs the tests and reports the results).
 
+**See the results:** [the website with a recording and a screenshot of every test](https://talyalin.github.io/terminalx-tests/)
+
 ## What is tested
 
 ### Main page and navigation – 8 tests
@@ -90,11 +92,11 @@ pages/              one class for each page of the site
   cart_page.py      shopping cart
   login_page.py     login and registration window
 tests/              the tests, one file for each area
-  conftest.py       browser and video settings
+  conftest.py       browser, video and screenshot settings
   base_test.py      prepares every test: opens the site and creates the page objects
 test_cases.json     the steps and expected result of each test
 build_site.py       runs the tests, records them and updates the website
-website/            the website: the tests, the recordings and the test document
+website/            the website: the tests, the recordings, the screenshots and the test document
 ```
 
 ## How to run
@@ -113,6 +115,6 @@ To run only one area, for example the cart: `pytest tests/test_cart.py`
 
 ## The website with the recordings
 
-The website is created on GitHub, not on a personal computer. In the **Actions** tab, choose **Build website** and then **Run workflow**. GitHub runs all the tests, records a video of each one and publishes the website. A test that fails is shown as failed, with its recording.
+The website is created on GitHub, not on a personal computer. In the **Actions** tab, choose **Build website** and then **Run workflow**. GitHub runs all the tests, records a video of each one, takes a screenshot of its code next to the store, and publishes the website. A test that fails is shown as failed, with its recording.
 
 This is a live site whose design and products change, so a failed test can mean a problem on the site or a test that needs an update.
