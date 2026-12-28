@@ -13,14 +13,6 @@ WEBSITE = ROOT / "website"
 VIDEOS = WEBSITE / "videos"
 CODE_VIDEO = WEBSITE / "pycharm.mp4"
 
-EXAMPLES = [
-    "test_add_product",
-    "test_change_quantity",
-    "test_sort_low_to_high",
-    "test_size_is_required",
-    "test_empty_login",
-]
-
 
 def run_tests():
     RESULTS.unlink(missing_ok=True)
@@ -39,14 +31,11 @@ def read_results():
     return results
 
 
-def copy_videos():
+def copy_video():
     shutil.rmtree(VIDEOS, ignore_errors=True)
     VIDEOS.mkdir(parents=True)
-    for name in EXAMPLES:
-        folder_end = "-" + name.replace("_", "-") + "-chromium"
-        for video in RECORDINGS.glob("*/*.webm"):
-            if video.parent.name.endswith(folder_end):
-                shutil.copy(video, VIDEOS / f"{name}.webm")
+    for video in RECORDINGS.glob("*test-add-product-chromium/*.webm"):
+        shutil.copy(video, VIDEOS / "test_add_product.webm")
 
 
 def write_data(results):
@@ -57,7 +46,6 @@ def write_data(results):
     data = {
         "date": date.today().isoformat(),
         "code_video": CODE_VIDEO.name if CODE_VIDEO.exists() else "",
-        "examples": EXAMPLES,
         "tests": tests,
     }
     text = json.dumps(data, indent=2, ensure_ascii=False)
@@ -70,7 +58,7 @@ def main():
     passed = list(results.values()).count("passed")
     if passed == 0:
         sys.exit("No test passed, so the website was not changed. Can this computer open the store?")
-    copy_videos()
+    copy_video()
     write_data(results)
     print(f"Passed: {passed} of {len(results)}. Open the website: {WEBSITE / 'index.html'}")
 
