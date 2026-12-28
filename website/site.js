@@ -1,16 +1,8 @@
 const tests = DATA.tests;
-const tabs = DATA.code_video ? ["code", "examples", "document"] : ["examples", "document"];
+const tabs = ["examples", "document"];
 const areas = [...new Set(tests.map(test => test.area))];
 const statusText = { passed: "Passed", failed: "Failed", "not run": "Not run" };
 const actualText = { passed: "As expected", failed: "Not as expected", "not run": "-" };
-
-const about = {
-  test_add_product: "Finds a product in the list, chooses a size and adds it to the cart. The cart must show the same name and price as the product page.",
-  test_change_quantity: "Changes the quantity in the cart to 2 and waits until the total is exactly twice the price.",
-  test_sort_low_to_high: "Sorts the products by price and checks that the first five prices really go from low to high.",
-  test_size_is_required: "Tries to add a product without choosing a size. The store must stop it and show an error.",
-  test_empty_login: "Sends the login form with empty fields. The store must show an error under each required field.",
-};
 
 function add(parent, tag, text, className) {
   const element = document.createElement(tag);
@@ -37,42 +29,29 @@ function showStats() {
     "automated tests": tests.length,
     "areas of the store": areas.length,
     "tests passed in the last run": count("status", "passed"),
-    "recorded examples": DATA.examples.length,
+    "high priority tests": count("priority", "High"),
   };
   addList(document.getElementById("stats"), stats);
 }
 
-function showCode() {
-  if (!DATA.code_video) return;
-  document.querySelector(".tabs [href='#code']").hidden = false;
-  document.getElementById("code-video").src = DATA.code_video;
+function showExample() {
+  const test = tests.find(test => test.name === "test_add_product");
+  const result = document.getElementById("example-result");
+  result.textContent = `${test.id} `;
+  add(result, "span", statusText[test.status], `status ${test.status}`);
+  if (DATA.code_video) {
+    document.getElementById("code-video").src = DATA.code_video;
+    document.getElementById("code-example").hidden = false;
+  }
 }
 
-function showExamples() {
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function playVideos() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const player = new IntersectionObserver(items => items.forEach(item => {
-    if (!item.isIntersecting) item.target.pause();
-    else if (!calm) item.target.play().catch(() => {});
+    if (item.isIntersecting) item.target.play().catch(() => {});
+    else item.target.pause();
   }), { threshold: 0.6 });
-
-  DATA.examples.forEach(name => {
-    const test = tests.find(test => test.name === name);
-    const article = add(document.getElementById("example-list"), "article", "", "example");
-    const text = add(article, "div");
-    add(text, "h4", test.title);
-    add(text, "p", about[name]);
-    const result = add(text, "p", `${test.id} `, "result");
-    add(result, "span", statusText[test.status], `status ${test.status}`);
-    const video = add(article, "video");
-    video.src = `videos/${name}.webm`;
-    video.controls = true;
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-    video.setAttribute("aria-label", `Recording of the test: ${test.title}`);
-    player.observe(video);
-  });
+  document.querySelectorAll("video").forEach(video => player.observe(video));
 }
 
 function addCell(row, label, text) {
@@ -123,7 +102,7 @@ function showSuite() {
 }
 
 function showTab(open) {
-  ["code", "examples", "document"].forEach(tab => {
+  tabs.forEach(tab => {
     document.getElementById(`tab-${tab}`).hidden = tab !== open;
     document.querySelector(`.tabs [href="#${tab}"]`).setAttribute("aria-current", tab === open);
   });
@@ -141,8 +120,8 @@ function openAreas() {
 }
 
 showStats();
-showCode();
-showExamples();
+showExample();
+playVideos();
 showSuite();
 showTab(tabs[0]);
 readAddress();
