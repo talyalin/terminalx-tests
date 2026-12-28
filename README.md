@@ -6,7 +6,7 @@ There are **25 tests**, covering the main path of a shopper: entering the site, 
 
 **Built with:** Python, Playwright (controls the browser) and pytest (runs the tests and reports the results).
 
-**See the results:** [the website with a recording and a screenshot of every test](https://talyalin.github.io/terminalx-tests/)
+**See the results:** [my portfolio website, with the code, five tests running and the full test suite](https://talyalin.github.io/terminalx-tests/)
 
 ## What is tested
 
@@ -92,11 +92,11 @@ pages/              one class for each page of the site
   cart_page.py      shopping cart
   login_page.py     login and registration window
 tests/              the tests, one file for each area
-  conftest.py       browser, video and screenshot settings
+  conftest.py       browser and video settings
   base_test.py      prepares every test: opens the site and creates the page objects
-test_cases.json     the steps and expected result of each test
-build_site.py       runs the tests, records them and updates the website
-website/            the website: the tests, the recordings, the screenshots and the test document
+test_cases.json     the priority, type, steps and expected result of each test
+build_site.py       runs the tests and updates the website
+website/            the website: the code, five tests running and the test suite
 ```
 
 ## How to run
@@ -113,8 +113,10 @@ The browser opens on the screen and runs slowly on purpose, so the steps can be 
 
 To run only one area, for example the cart: `pytest tests/test_cart.py`
 
-## The website with the recordings
+## The website
 
-The website is created on GitHub, not on a personal computer. In the **Actions** tab, choose **Build website** and then **Run workflow**. GitHub runs all the tests, records a video of each one, takes a screenshot of its code next to the store, and publishes the website. A test that fails is shown as failed, with its recording.
+The website is created on GitHub, not on a personal computer. In the **Actions** tab, choose **Build website** and then **Run workflow**. GitHub runs all 25 tests, updates the results in the test suite, records the five example tests and publishes the website. A test that fails is shown as failed.
+
+The first tab shows a recording of the tests running in PyCharm. It appears when the file `website/pycharm.mp4` exists.
 
 This is a live site whose design and products change, so a failed test can mean a problem on the site or a test that needs an update.
