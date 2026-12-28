@@ -3,51 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tal Yalin, QA engineer: Playwright tests in Python</title>
-  <meta name="description" content="QA portfolio of Tal Yalin: 25 automated tests of an online store, written in Python with Playwright and pytest.">
+  <title>Tal Yalin, QA engineer: Playwright and Python</title>
+  <meta name="description" content="Portfolio of Tal Yalin, QA engineer: automated website tests written in Python with Playwright and pytest.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="wrap">
-    <p class="name">Tal Yalin, QA engineer</p>
-    <h1>Testing an online store with Playwright and Python</h1>
-    <p>25 automated tests that use the TERMINAL X website the way a customer does: search, sort, choose a product, fill the cart and open the login form. Written with pytest and the Page Object Model.</p>
-    <p class="run" id="run"></p>
+    <h1>Tal Yalin, QA engineer</h1>
+    <p>I wrote 25 automated tests for the TERMINAL X online store, in Python with Playwright, pytest and the Page Object Model.</p>
+    <p><a href="https://github.com/talyalin/terminalx-tests">Read the code on GitHub</a></p>
   </header>
   <nav class="tabs" aria-label="Sections">
     <div class="wrap">
-      <a href="#samples">Sample tests</a>
-      <a href="#code" hidden>Code</a>
-      <a href="#recordings">Recordings</a>
-      <a href="#document">Test document</a>
-      <a id="repository" class="github" hidden>GitHub</a>
+      <a href="#code" hidden>Code in PyCharm</a>
+      <a href="#examples">Tests running</a>
+      <a href="#document">Test suite</a>
     </div>
   </nav>
   <main class="wrap">
-    <section id="tab-samples" hidden>
-      <h2>Five sample tests</h2>
-      <p class="intro">Each picture was taken at the end of the test: the code and its result on the left, the store on the right. Click a picture to see it in full size.</p>
-      <div id="samples-list"></div>
-    </section>
     <section id="tab-code" hidden>
-      <h2>The tests running in PyCharm</h2>
-      <p class="intro">All 25 tests, started from the code in PyCharm. Playwright opens a real browser and moves through the store, and pytest reports each result.</p>
-      <video id="code-video" controls muted playsinline preload="metadata" aria-label="The tests running in PyCharm"></video>
-      <p><a id="code-link" hidden>Read the code on GitHub</a></p>
+      <h2>My code running in PyCharm</h2>
+      <video id="code-video" controls muted playsinline preload="metadata" aria-label="The test code running in PyCharm"></video>
     </section>
-    <section id="tab-recordings" hidden>
-      <h2>A recording of every test</h2>
-      <div class="layout">
-        <div class="list" id="list"></div>
-        <div class="detail" id="detail" aria-live="polite"></div>
-      </div>
+    <section id="tab-examples" hidden>
+      <h2>Five tests running on the website</h2>
+      <p class="intro">Playwright controls the browser in these recordings: every click and every choice comes from the test.</p>
+      <div id="example-list"></div>
     </section>
-    <section id="tab-document" class="document" hidden>
-      <h2>Test document</h2>
-      <p class="intro">The steps, the expected result and the actual result of every test. Each test starts with a new browser page and an empty cart, in Chromium, at a size of 1440 x 900.</p>
-      <p class="intro">Not tested: payment, a login with a real account, completing a registration, mobile, and other browsers.</p>
+    <section id="tab-document" hidden>
+      <h2>Test suite: TERMINAL X website</h2>
+      <dl class="facts" id="facts"></dl>
       <button class="print" onclick="window.print()">Print or save as PDF</button>
-      <div id="document-list"></div>
+      <div id="suite"></div>
     </section>
   </main>
   <footer><div class="wrap">This is an independent learning project. It is not connected to TERMINAL X. The tests never log in to an account and never place an order.</div></footer>
