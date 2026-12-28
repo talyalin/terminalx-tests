@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automated tests of an online store, by Tal Yalin</title>
+  <meta name="description" content="Automated website tests with Python, Playwright and pytest, with a screen recording of each test.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap">
+    <h1>Automated tests of an online store</h1>
+    <p>I tested the TERMINAL X website the way a customer uses it: finding a product, adding it to the cart and changing the order. Choose a test to watch its recording. Built with Python, Playwright and pytest by Tal Yalin.</p>
+    <p class="run" id="run"></p>
+    <nav>
+      <a href="document.html">Read the test document</a>
+      <a id="repository" hidden>See the code on GitHub</a>
+    </nav>
+  </header>
+  <main class="wrap layout">
+    <div class="list" id="list"></div>
+    <section class="detail" id="detail" aria-live="polite"></section>
+  </main>
+  <footer><div class="wrap">This is an independent learning project. It is not connected to TERMINAL X. The tests never log in and never place an order.</div></footer>
+  <script src="data.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
