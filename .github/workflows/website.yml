@@ -21,8 +21,7 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
-      - run: sudo apt-get update && sudo apt-get install -y xterm imagemagick fonts-dejavu-core
-      - run: xvfb-run -a -s "-screen 0 2370x990x24" python build_site.py
+      - run: xvfb-run -a python build_site.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: website
