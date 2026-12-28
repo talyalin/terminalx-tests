@@ -1,5 +1,6 @@
 const tests = DATA.tests;
 const tabs = DATA.code_video ? ["code", "examples", "document"] : ["examples", "document"];
+const areas = [...new Set(tests.map(test => test.area))];
 const statusText = { passed: "Passed", failed: "Failed", "not run": "Not run" };
 const actualText = { passed: "As expected", failed: "Not as expected", "not run": "-" };
 
@@ -19,8 +20,26 @@ function add(parent, tag, text, className) {
   return element;
 }
 
+function addList(list, items) {
+  Object.entries(items).forEach(([title, text]) => {
+    const item = add(list, "div");
+    add(item, "dt", title);
+    add(item, "dd", text);
+  });
+}
+
 function count(field, value) {
   return tests.filter(test => test[field] === value).length;
+}
+
+function showStats() {
+  const stats = {
+    "automated tests": tests.length,
+    "areas of the store": areas.length,
+    "tests passed in the last run": count("status", "passed"),
+    "recorded examples": DATA.examples.length,
+  };
+  addList(document.getElementById("stats"), stats);
 }
 
 function showCode() {
@@ -40,7 +59,7 @@ function showExamples() {
     const test = tests.find(test => test.name === name);
     const article = add(document.getElementById("example-list"), "article", "", "example");
     const text = add(article, "div");
-    add(text, "h3", test.title);
+    add(text, "h4", test.title);
     add(text, "p", about[name]);
     const result = add(text, "p", `${test.id} `, "result");
     add(result, "span", statusText[test.status], `status ${test.status}`);
@@ -63,13 +82,17 @@ function addCell(row, label, text) {
 }
 
 function addTable(parent, area) {
-  add(parent, "h3", area);
-  const table = add(parent, "table");
+  const areaTests = tests.filter(test => test.area === area);
+  const group = add(parent, "details");
+  group.open = area === areas[0];
+  const summary = add(group, "summary", area);
+  add(summary, "span", `${areaTests.length} tests`);
+  const table = add(group, "table");
   const head = add(add(table, "thead"), "tr");
   ["ID", "Test case", "Priority", "Type", "Steps", "Expected result", "Actual result", "Status"].forEach(title =>
     add(head, "th", title).scope = "col");
   const body = add(table, "tbody");
-  tests.filter(test => test.area === area).forEach(test => {
+  areaTests.forEach(test => {
     const row = add(body, "tr");
     addCell(row, "ID", test.id);
     const name = addCell(row, "Test case");
@@ -95,29 +118,33 @@ function showSuite() {
     "Preconditions": "Every test starts in a new browser page, as a guest, with an empty cart",
     "Not tested": "Payment, login with a real account, completing a registration, mobile, other browsers",
   };
-  const list = document.getElementById("facts");
-  Object.entries(facts).forEach(([title, text]) => {
-    const fact = add(list, "div");
-    add(fact, "dt", title);
-    add(fact, "dd", text);
-  });
-  const areas = new Set(tests.map(test => test.area));
+  addList(document.getElementById("facts"), facts);
   areas.forEach(area => addTable(document.getElementById("suite"), area));
 }
 
-function showTab() {
-  const name = location.hash.slice(1);
-  const open = tabs.includes(name) ? name : tabs[0];
+function showTab(open) {
   ["code", "examples", "document"].forEach(tab => {
     document.getElementById(`tab-${tab}`).hidden = tab !== open;
     document.querySelector(`.tabs [href="#${tab}"]`).setAttribute("aria-current", tab === open);
   });
-  const top = document.querySelector(".tabs").offsetTop;
-  if (window.scrollY > top) window.scrollTo(0, top);
 }
 
+function readAddress() {
+  const name = location.hash.slice(1);
+  if (!tabs.includes(name)) return;
+  showTab(name);
+  document.querySelector(".tabs").scrollIntoView();
+}
+
+function openAreas() {
+  document.querySelectorAll("details").forEach(group => group.open = true);
+}
+
+showStats();
 showCode();
 showExamples();
 showSuite();
-showTab();
-window.addEventListener("hashchange", showTab);
+showTab(tabs[0]);
+readAddress();
+window.addEventListener("hashchange", readAddress);
+window.addEventListener("beforeprint", openAreas);
