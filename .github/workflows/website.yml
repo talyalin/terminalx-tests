@@ -22,8 +22,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: ffmpeg -i website/*.mov -t 35.8 -an -c:v libx264 -crf 24 -pix_fmt yuv420p -movflags +faststart website/pycharm.mp4
-      - run: rm website/*.mov
+      - run: ffmpeg -i *.mov -vf crop=1920:1050:56:38 -an -c:v libx264 -crf 24 -pix_fmt yuv420p -movflags +faststart website/pycharm.mp4
       - run: xvfb-run -a python build_site.py
       - uses: actions/upload-pages-artifact@v5
         with:
