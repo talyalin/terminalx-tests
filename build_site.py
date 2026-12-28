@@ -14,6 +14,7 @@ WEBSITE = ROOT / "website"
 VIDEOS = WEBSITE / "videos"
 SCREENSHOTS = WEBSITE / "screenshots"
 OUTPUT = ROOT / "output.txt"
+CODE_VIDEO = WEBSITE / "pycharm.mp4"
 
 
 def run_tests():
@@ -73,7 +74,12 @@ def get_repository():
 
 
 def write_site(tests):
-    data = {"date": date.today().isoformat(), "repository": get_repository(), "tests": tests}
+    data = {
+        "date": date.today().isoformat(),
+        "repository": get_repository(),
+        "code_video": CODE_VIDEO.name if CODE_VIDEO.exists() else "",
+        "tests": tests,
+    }
     text = json.dumps(data, indent=2, ensure_ascii=False)
     (WEBSITE / "data.js").write_text(f"const DATA = {text};\n", encoding="utf-8")
 
