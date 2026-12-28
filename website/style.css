@@ -27,8 +27,8 @@ nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; }
 .status { font-size: .875rem; font-weight: 600; color: var(--soft); white-space: nowrap; }
 .status.passed { color: var(--pass); }
 .status.failed { color: var(--fail); }
-.detail { position: sticky; top: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.screen { background: var(--screen); aspect-ratio: 16 / 10; max-height: 54vh; width: 100%; display: grid; place-items: center; }
+.detail { position: sticky; top: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; max-height: calc(100vh - 40px); overflow-x: hidden; overflow-y: auto; }
+.screen { background: var(--screen); aspect-ratio: 16 / 10; max-height: 54vh; width: 100%; display: grid; grid-template-rows: 100%; place-items: center; }
 .screen video { width: 100%; height: 100%; display: block; }
 .screen p { color: #c3cfcb; margin: 0; padding: 24px; text-align: center; }
 .text { padding: 22px 26px 28px; }
@@ -38,6 +38,9 @@ nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; }
 h3 { font-size: 1rem; margin: 0 0 6px; }
 ol { margin: 0; padding-left: 1.3em; }
 code { font: .9em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.shot-title { margin-top: 26px; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.note { margin: 8px 0 0; color: var(--soft); font-size: .925rem; }
 footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--soft); font-size: .925rem; }
 .document article { border-top: 1px solid var(--line); padding: 18px 0; break-inside: avoid; }
 .document h2 { margin: 36px 0 12px; }
@@ -47,7 +50,7 @@ footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--s
 .print { font: inherit; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (max-width: 860px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .detail { position: static; order: -1; scroll-margin-top: 12px; }
+  .detail { position: static; max-height: none; order: -1; scroll-margin-top: 12px; }
   .columns { grid-template-columns: 1fr; gap: 18px; }
   .wrap { padding-left: 16px; padding-right: 16px; }
   header.wrap { padding-top: 32px; }
