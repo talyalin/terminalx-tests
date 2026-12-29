@@ -27,6 +27,7 @@ class CartPage(BasePage):
         return self.is_text_visible(self.__TOTAL, f"{total:,.2f}")
 
     def change_quantity(self, quantity):
+        self.highlight(self.__QUANTITY_LIST)
         self.page.locator(self.__QUANTITY_LIST).select_option(quantity)
 
     def remove_product(self):

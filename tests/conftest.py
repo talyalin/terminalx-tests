@@ -19,7 +19,7 @@ def browser_context_args(browser_context_args):
 @pytest.fixture(autouse=True)
 def setup_pages(request, page):
     request.cls.page = page
-    request.cls.page.goto("https://www.terminalx.com/women")
+    request.cls.page.goto("/women")
     request.cls.main_page = MainPage(request.cls.page)
     request.cls.category_page = CategoryPage(request.cls.page)
     request.cls.product_page = ProductPage(request.cls.page)
