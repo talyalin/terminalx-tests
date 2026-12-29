@@ -94,9 +94,6 @@ pages/              one class for each page of the site
 tests/              the tests, one file for each area
   conftest.py       browser and video settings
   base_test.py      prepares every test: opens the site and creates the page objects
-test_cases.json     the priority, type, steps and expected result of each test
-build_site.py       runs the tests and updates the website
-website/            the website: a test running, the code in PyCharm and the test suite
 ```
 
 ## How to run
@@ -112,11 +109,5 @@ pytest
 The browser opens on the screen and runs slowly on purpose, so the steps can be followed.
 
 To run only one area, for example the cart: `pytest tests/test_cart.py`
-
-## The website
-
-The website is created on GitHub, not on a personal computer. In the **Actions** tab, choose **Build website** and then **Run workflow**. GitHub runs all 25 tests, updates the results in the test suite, records the "Add a product" test and publishes the website. A test that fails is shown as failed.
-
-The first tab also shows a recording of the shopping cart tests running in PyCharm. It appears when the file `website/pycharm.mp4` exists.
 
 This is a live site whose design and products change, so a failed test can mean a problem on the site or a test that needs an update.
