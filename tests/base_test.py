@@ -1,4 +1,4 @@
-import pytest
+from playwright.sync_api import Page
 
 from pages.cart_page import CartPage
 from pages.category_page import CategoryPage
@@ -8,13 +8,9 @@ from pages.product_page import ProductPage
 
 
 class BaseTest:
-
-    @pytest.fixture(autouse=True)
-    def setup(self, page):
-        self.page = page
-        self.main_page = MainPage(page)
-        self.category_page = CategoryPage(page)
-        self.product_page = ProductPage(page)
-        self.cart_page = CartPage(page)
-        self.login_page = LoginPage(page)
-        self.main_page.open()
+    page: Page
+    main_page: MainPage
+    category_page: CategoryPage
+    product_page: ProductPage
+    cart_page: CartPage
+    login_page: LoginPage
