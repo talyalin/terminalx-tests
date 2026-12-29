@@ -2,7 +2,7 @@
 
 This project automatically tests [TERMINAL X](https://www.terminalx.com/women), an Israeli online fashion store. The tests open a real browser, use the site the way a customer would, and check that it behaves as expected.
 
-There are **25 tests**, covering the main path of a shopper: entering the site, finding a product, choosing it and adding it to the cart.
+There are **29 tests**, covering the main path of a shopper: entering the site, finding a product, choosing it and adding it to the cart.
 
 **Built with:** Python, Playwright (controls the browser) and pytest (runs the tests and reports the results).
 
@@ -15,21 +15,21 @@ There are **25 tests**, covering the main path of a shopper: entering the site, 
 | Test | What it checks |
 |---|---|
 | `test_title` | The page title contains the name of the store |
-| `test_logo` | The logo is shown |
-| `test_open_men` | The menu link opens the men's department |
-| `test_open_kids` | The menu link opens the kids' department |
-| `test_open_brands` | The menu link opens the brands page |
-| `test_open_beauty` | The menu link opens the beauty department |
-| `test_footer_links` | The shipping and returns links are shown at the bottom of the page |
-| `test_wrong_address` | An address that does not exist shows a "page not found" message |
+| `test_logo_returns_to_main_page` | Clicking the logo in the cart returns to the main page |
+| `test_open_men` | The menu link opens the men's department with its content |
+| `test_open_kids` | The menu link opens the kids' department with its content |
+| `test_open_beauty` | The menu link opens the beauty department with its content |
+| `test_open_shipping_page` | The footer link opens the shipping page |
+| `test_open_returns_page` | The footer link opens the returns page |
+| `test_wrong_address` | An address that does not exist shows a "page not found" message, and its button returns to the main page |
 
 ### Search – 3 tests
 
 | Test | What it checks |
 |---|---|
-| `test_search_field_opens` | Clicking the search icon opens the search field |
-| `test_search_brand` | Searching for "nike" shows products |
-| `test_search_unknown_word` | Searching for a meaningless word still opens the search results page |
+| `test_search_brand` | Searching for "nike" shows only products of Nike (and Jordan, a Nike brand) |
+| `test_search_product` | Searching for "שמלה" (dress) shows a dress first |
+| `test_search_unknown_word` | Searching for a meaningless word opens the results page for that word |
 
 ### Product list – 5 tests
 
@@ -37,35 +37,39 @@ These tests use the women's tops category.
 
 | Test | What it checks |
 |---|---|
-| `test_products_are_shown` | The category shows products |
-| `test_product_has_name_and_price` | The first product has a name and a price |
-| `test_sort_low_to_high` | After sorting, the first 5 products go from cheap to expensive |
-| `test_sort_high_to_low` | After sorting, the first 5 products go from expensive to cheap |
+| `test_every_product_has_name_and_price` | Every product on the page has a name and a price |
+| `test_sort_low_to_high` | After sorting, all prices on the page go from cheap to expensive |
+| `test_sort_high_to_low` | After sorting, all prices on the page go from expensive to cheap |
+| `test_filter_by_brand` | After choosing a brand, only products of that brand are shown |
 | `test_open_tshirts` | The T-shirts sub-category opens and shows products |
 
 ### Product page – 2 tests
 
 | Test | What it checks |
 |---|---|
-| `test_product_details` | The page shows a name, a price and an "add to cart" button |
-| `test_size_is_required` | Adding to the cart without choosing a size shows an error message |
+| `test_same_name_and_price_as_in_list` | The product page shows the same name and price as the product list |
+| `test_size_is_required` | Adding to the cart without a size shows an error, and the cart stays empty |
 
-### Shopping cart – 4 tests
+### Shopping cart – 7 tests
 
 | Test | What it checks |
 |---|---|
 | `test_new_cart_is_empty` | A new visitor has an empty cart |
-| `test_add_product` | An added product appears in the cart, and the total equals its price |
+| `test_add_product` | The cart shows the product that was added, with the right size and total |
+| `test_add_two_products` | With two different products, the total is the sum of their prices |
 | `test_change_quantity` | Changing the quantity to 2 doubles the total |
 | `test_remove_product` | Removing the product leaves the cart empty |
+| `test_cart_is_saved_after_refresh` | The product stays in the cart after refreshing the page |
+| `test_guest_must_login_before_checkout` | A visitor who is not logged in is asked to log in before checkout |
 
-### Login and registration – 3 tests
+### Login and registration – 4 tests
 
 | Test | What it checks |
 |---|---|
 | `test_login_window_opens` | The login window opens with email and password fields |
 | `test_empty_login` | Logging in with empty fields shows two "required field" errors |
-| `test_register_tab` | The registration tab opens and shows the first name field |
+| `test_login_with_invalid_email` | An email in a wrong format shows an error |
+| `test_empty_registration` | Registering with an empty form shows an error for all 6 required fields |
 
 ## How the tests work
 
@@ -85,15 +89,15 @@ The project uses the **Page Object Model**: each page of the site has its own cl
 
 ```
 pages/              one class for each page of the site
-  base_page.py      shared actions: click, type, read text
+  base_page.py      shared actions: click, type, read text, check what is shown
   main_page.py      main page, menu, search and footer
   category_page.py  product list and sorting
   product_page.py   single product
   cart_page.py      shopping cart
   login_page.py     login and registration window
 tests/              the tests, one file for each area
-  conftest.py       browser and video settings
-  base_test.py      prepares every test: opens the site and creates the page objects
+  conftest.py       prepares every test: opens the site and creates the page objects
+  base_test.py      the list of page objects every test can use
 ```
 
 ## How to run

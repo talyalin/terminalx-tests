@@ -13,7 +13,6 @@ def browser_context_args(browser_context_args):
         **browser_context_args,
         "base_url": "https://www.terminalx.com",
         "viewport": {"width": 1440, "height": 900},
-        "record_video_size": {"width": 1280, "height": 800},
     }
 
 

@@ -1,4 +1,4 @@
-from playwright.sync_api import Page, TimeoutError, expect
+from playwright.sync_api import Page, TimeoutError
 
 
 class BasePage:
@@ -10,20 +10,17 @@ class BasePage:
         self.page.goto(path)
 
     def click(self, locator):
-        self.page.locator(locator).click()
+        self.page.locator(locator).first.click()
 
     def fill_text(self, locator, text):
         self.page.locator(locator).fill(text)
 
     def get_text(self, locator):
-        return self.page.locator(locator).inner_text()
+        return self.page.locator(locator).first.inner_text()
 
-    def get_price(self, locator):
-        number = ""
-        for char in self.get_text(locator):
-            if char.isdigit() or char == ".":
-                number += char
-        return float(number)
+    def get_all_texts(self, locator):
+        self.is_visible(locator)
+        return self.page.locator(locator).all_inner_texts()
 
     def is_visible(self, locator):
         try:
@@ -32,8 +29,14 @@ class BasePage:
         except TimeoutError:
             return False
 
-    def wait_for_text(self, locator, text):
-        expect(self.page.locator(locator)).to_contain_text(text, timeout=15000)
+    def is_text_visible(self, locator, text):
+        return self.is_visible(f"{locator}:has-text('{text}')")
+
+    def is_heading_visible(self, text):
+        return self.is_text_visible("h1", text)
 
     def wait_for_url(self, text):
         self.page.wait_for_url(f"**{text}**")
+
+    def to_number(self, price):
+        return float(price.replace("₪", "").replace(",", ""))
