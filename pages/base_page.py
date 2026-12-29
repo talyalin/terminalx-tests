@@ -7,7 +7,7 @@ class BasePage:
         self.page = page
 
     def go_to(self, path):
-        self.page.goto("https://www.terminalx.com" + path)
+        self.page.goto(path)
 
     def click(self, locator):
         self.page.locator(locator).click()
