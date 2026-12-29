@@ -11,12 +11,16 @@ class TestLogin(BaseTest):
     def test_empty_login(self):
         self.main_page.open_login()
         self.login_page.click_login()
+        assert self.login_page.get_errors() == ["שדה חובה", "שדה חובה"]
 
-        expected = 2
-        actual = self.login_page.get_num_errors()
-        assert expected == actual
+    def test_login_with_invalid_email(self):
+        self.main_page.open_login()
+        self.login_page.fill_login("not-an-email", "12345678")
+        self.login_page.click_login()
+        assert self.login_page.get_email_error() == "כתובת מייל לא תקינה"
 
-    def test_register_tab(self):
+    def test_empty_registration(self):
         self.main_page.open_login()
         self.login_page.open_register_tab()
-        assert self.login_page.is_first_name_visible()
+        self.login_page.click_register()
+        assert len(self.login_page.get_errors()) == 6

@@ -3,45 +3,46 @@ from pages.base_page import BasePage
 
 class CategoryPage(BasePage):
 
-    __PRODUCT = "li:has([data-test-id=qa-product-link])"
-    __REGULAR_PRODUCT = __PRODUCT + ":not(:has([href*=stampa_sale], [class*=not-available]))"
-    __NAME = "[class*=title_]"
-    __PRICE = "[class*=final-price]"
+    __PRODUCT = "li[class*=listing-product]"
+    __NAME = f"{__PRODUCT} a[class*=title_]"
+    __BRAND = f"{__PRODUCT} [class*=right_] > span"
+    __PRICE = f"{__PRODUCT} [class*=' final-price']"
+    __REGULAR_PRODUCT = f"{__PRODUCT}:not(:has([href*=stampa_sale], [class*=not-available])) a[class*=title_]"
     __SORT_LIST = "[name=sortField]"
+    __BRAND_FILTER = "h4 >> nth=5"
     __TSHIRTS_LINK = "main [href='/women/tops/tshirts']"
-
-    __LOW_TO_HIGH = 4
-    __HIGH_TO_LOW = 5
 
     def open(self):
         self.go_to("/women/tops")
 
-    def are_products_visible(self):
-        return self.is_visible(self.__PRODUCT)
+    def get_names(self):
+        return self.get_all_texts(self.__NAME)
 
-    def get_first_name(self):
-        return self.get_text(f"{self.__PRODUCT} >> nth=0 >> {self.__NAME}")
+    def get_brands(self):
+        return self.get_all_texts(self.__BRAND)
 
     def get_prices(self):
         prices = []
-        for i in range(5):
-            prices.append(self.get_price(f"{self.__PRODUCT} >> nth={i} >> {self.__PRICE}"))
+        for price in self.get_all_texts(self.__PRICE):
+            prices.append(self.to_number(price))
         return prices
 
-    def sort_low_to_high(self):
-        self.__sort(self.__LOW_TO_HIGH)
+    def sort_by(self, option):
+        self.page.locator(self.__SORT_LIST).select_option(option)
+        self.wait_for_url(option)
+        self.page.reload()
 
-    def sort_high_to_low(self):
-        self.__sort(self.__HIGH_TO_LOW)
-
-    def __sort(self, option):
-        self.page.locator(self.__SORT_LIST).select_option(index=option)
-        self.wait_for_url("product_list_order=price")
-        self.page.goto(self.page.url)
+    def filter_by_brand(self, brand_id):
+        self.click(self.__BRAND_FILTER)
+        self.click(f"main [href='/women/tops?brand={brand_id}']")
+        self.wait_for_url(brand_id)
+        self.page.reload()
 
     def open_tshirts(self):
         self.click(self.__TSHIRTS_LINK)
-        self.wait_for_url("/women/tops/tshirts")
 
-    def open_regular_product(self):
-        self.click(f"{self.__REGULAR_PRODUCT} >> nth=0 >> {self.__NAME}")
+    def open_product(self, number):
+        self.click(f"{self.__NAME} >> nth={number}")
+
+    def open_regular_product(self, number):
+        self.click(f"{self.__REGULAR_PRODUCT} >> nth={number}")
