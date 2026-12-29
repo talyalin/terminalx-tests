@@ -9,10 +9,15 @@ class BasePage:
     def go_to(self, path):
         self.page.goto(path)
 
+    def highlight(self, locator):
+        self.page.locator(locator).first.highlight()
+
     def click(self, locator):
+        self.highlight(locator)
         self.page.locator(locator).first.click()
 
     def fill_text(self, locator, text):
+        self.highlight(locator)
         self.page.locator(locator).fill(text)
 
     def get_text(self, locator):

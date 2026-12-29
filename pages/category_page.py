@@ -28,6 +28,7 @@ class CategoryPage(BasePage):
         return prices
 
     def sort_by(self, option):
+        self.highlight(self.__SORT_LIST)
         self.page.locator(self.__SORT_LIST).select_option(option)
         self.wait_for_url(option)
         self.page.reload()

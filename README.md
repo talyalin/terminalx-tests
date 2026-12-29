@@ -110,7 +110,9 @@ playwright install chromium
 pytest
 ```
 
-The browser opens on the screen and runs slowly on purpose, so the steps can be followed.
+The browser opens on the screen and runs slowly on purpose, and every element is highlighted before it is used, so the steps can be followed. All the tests take about 6 minutes.
+
+To change the speed, edit the `--slowmo` number in `pytest.ini` (1500 is a second and a half between actions).
 
 To run only one area, for example the cart: `pytest tests/test_cart.py`
 
